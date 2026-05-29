@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bakso Sido Mampir</title>
+
+  <!-- Font Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background:#fff5f7;
+      color:#333;
+    }
+
+    /* HEADER */
+    header{
+      background:#d62828;
+      padding:15px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      box-shadow:0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .logo{
+      color:white;
+      font-size:28px;
+      font-weight:700;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:white;
+      margin-left:25px;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#ffd6d6;
+    }
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:50px 8%;
+      gap:50px;
+      background:linear-gradient(to right,#ffe5ec,#fff0f3);
+      flex-wrap:wrap;
+    }
+
+    .hero-text{
+      flex:1;
+    }
+
+    .hero-text h1{
+      font-size:65px;
+      color:#c1121f;
+      margin-bottom:20px;
+      line-height:1.1;
+    }
+
+    .hero-text p{
+      font-size:18px;
+      margin-bottom:30px;
+      color:#555;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 35px;
+      background:#d62828;
+      color:white;
+      text-decoration:none;
+      border-radius:50px;
+      font-weight:600;
+      transition:0.3s;
+      box-shadow:0 6px 15px rgba(214,40,40,0.4);
+    }
+
+    .btn:hover{
+      background:#a4161a;
+      transform:translateY(-3px);
+    }
+
+    .hero img{
+      width:500px;
+      max-width:100%;
+      border-radius:25px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    /* ABOUT BAKSO */
+    .about{
+      padding:90px 8%;
+      display:flex;
+      align-items:center;
+      gap:50px;
+      flex-wrap:wrap;
+      background:white;
+    }
+
+    .about img{
+      width:450px;
+      max-width:100%;
+      border-radius:25px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .about-text{
+      flex:1;
+    }
+
+    .about-text h2{
+      font-size:42px;
+      color:#c1121f;
+      margin-bottom:20px;
+    }
+
+    .about-text p{
+      line-height:1.9;
+      color:#555;
+      font-size:17px;
+    }
+
+    /* MENU */
+    .menu{
+      padding:90px 8%;
+      background:#ffe5ec;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:42px;
+      color:#c1121f;
+      margin-bottom:50px;
+    }
+
+    .menu-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:white;
+      border-radius:25px;
+      overflow:hidden;
+      transition:0.4s;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 15px 30px rgba(0,0,0,0.2);
+    }
+
+    .card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:20px;
+      text-align:center;
+    }
+
+    .card-content h3{
+      color:#d62828;
+      margin-bottom:10px;
+      font-size:24px;
+    }
+
+    .price{
+      font-size:20px;
+      font-weight:700;
+      color:#444;
+    }
+
+    /* TESTIMONI */
+    .testimoni{
+      padding:90px 8%;
+      background:white;
+    }
+
+    .testi-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+    }
+
+    .testi{
+      background:#fff0f3;
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 6px 15px rgba(0,0,0,0.08);
+    }
+
+    .testi h4{
+      color:#c1121f;
+      margin-bottom:10px;
+    }
+
+    /* KONTAK */
+    .contact{
+      padding:90px 8%;
+      background:#ffe5ec;
+      text-align:center;
+    }
+
+    .contact h2{
+      color:#c1121f;
+      font-size:40px;
+      margin-bottom:20px;
+    }
+
+    .contact p{
+      margin-bottom:12px;
+      font-size:18px;
+    }
+
+    /* FOOTER */
+    footer{
+      background:#c1121f;
+      color:white;
+      text-align:center;
+      padding:20px;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+
+      .hero-text h1{
+        font-size:45px;
+      }
+
+      nav{
+        display:none;
+      }
+
+      .about{
+        flex-direction:column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">BAKSO SIDO MAMPIR</div>
+
+    <nav>
+      <a href="#beranda">Beranda</a>
+      <a href="#menu">Menu</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#testimoni">Testimoni</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="beranda">
+
+    <div class="hero-text">
+      <h1>BAKSO<br>SIDO MAMPIR</h1>
+
+      <p>
+        Bakso lezat dengan kuah gurih dan daging pilihan terbaik.
+        Rasanya bikin nagih dan cocok dinikmati bersama keluarga.
+      </p>
+
+      <a href="#menu" class="btn">Lihat Menu</a>
+      <a href="https://wa.me/6282183379680" class="btn">Pesan Sekarang</a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=1200&auto=format&fit=crop" alt="Gadis makan bakso">
+
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="tentang">
+
+    <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=1200&auto=format&fit=crop" alt="Bakso lezat">
+
+    <div class="about-text">
+      <h2>Tentang Bakso</h2>
+
+      <p>
+        Bakso merupakan makanan favorit masyarakat Indonesia yang terkenal
+        dengan cita rasa gurih, kenyal, dan nikmat. Terbuat dari daging
+        pilihan serta kuah kaldu spesial, bakso menjadi hidangan yang cocok
+        disantap kapan saja.
+      </p>
+
+      <br>
+
+      <p>
+        Di BAKSO SIDO MAMPIR, kami menyajikan bakso berkualitas dengan rasa
+        autentik dan porsi melimpah. Dipadukan dengan mie, tahu, dan sambal
+        mercon yang menggugah selera.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+
+    <h2 class="section-title">Menu Favorit</h2>
+
+    <div class="menu-grid">
+
+      <!-- ITEM 1 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1526318896980-cf78c088247c?q=80&w=1200&auto=format&fit=crop" alt="Bakso biasa">
+
+        <div class="card-content">
+          <h3>Bakso Biasa</h3>
+          <p class="price">Rp 15.000</p>
+        </div>
+      </div>
+
+      <!-- ITEM 2 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?q=80&w=1200&auto=format&fit=crop" alt="Bakso urat">
+
+        <div class="card-content">
+          <h3>Bakso Urat</h3>
+          <p class="price">Rp 17.000</p>
+        </div>
+      </div>
+
+      <!-- ITEM 3 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=1200&auto=format&fit=crop" alt="Mie ayam bakso">
+
+        <div class="card-content">
+          <h3>Mie Ayam Bakso</h3>
+          <p class="price">Rp 20.000</p>
+        </div>
+      </div>
+
+      <!-- ITEM 4 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?q=80&w=1200&auto=format&fit=crop" alt="Bakso mercon">
+
+        <div class="card-content">
+          <h3>Bakso Mercon</h3>
+          <p class="price">Rp 25.000</p>
+        </div>
+      </div>
+
+      <!-- ITEM 5 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1617622141573-39d7c1f8d0f7?q=80&w=1200&auto=format&fit=crop" alt="Bakso komplit">
+
+        <div class="card-content">
+          <h3>Bakso Komplit</h3>
+          <p class="price">Rp 25.000</p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TESTIMONI -->
+  <section class="testimoni" id="testimoni">
+
+    <h2 class="section-title">Testimoni Pelanggan</h2>
+
+    <div class="testi-grid">
+
+      <div class="testi">
+        <h4>⭐⭐⭐⭐⭐ Rina</h4>
+        <p>
+          Baksonya enak banget, kuahnya gurih dan porsinya banyak.
+          Bakal langganan terus!
+        </p>
+      </div>
+
+      <div class="testi">
+        <h4>⭐⭐⭐⭐⭐ Aldi</h4>
+        <p>
+          Bakso merconnya pedasnya nampol dan bikin ketagihan.
+        </p>
+      </div>
+
+      <div class="testi">
+        <h4>⭐⭐⭐⭐⭐ Siska</h4>
+        <p>
+          Tempat nyaman dan makanannya menggugah selera.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- KONTAK -->
+  <section class="contact" id="kontak">
+
+    <h2>Kontak Kami</h2>
+
+    <p><strong>📍 Alamat:</strong> Jln 20 Desa Sumber Mulyo</p>
+
+    <p><strong>📞 No HP / WA:</strong> 082183379680</p>
+
+    <br>
+
+    <a href="https://wa.me/6282183379680" class="btn">
+      Pesan via WhatsApp
+    </a>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 BAKSO SIDO MAMPIR | Semua Hak Dilindungi
+  </footer>
+
+</body>
+</html>
